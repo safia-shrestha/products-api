@@ -47,6 +47,14 @@ public class ProductService {
                 .toList();
     }
 
+    public List<String> getAllSummaries() {
 
+        List<String> summaries = new ArrayList<>();
+//        Product does not implement Discountable, so we cannot call applyDiscount() directly using a Product reference. We use instanceof to check whether the object implements Discountable before calling the method.
+        for (Product p : products) {
+            summaries.add(p.getSummary());
+        }
+        return summaries;
+    }
 }
 

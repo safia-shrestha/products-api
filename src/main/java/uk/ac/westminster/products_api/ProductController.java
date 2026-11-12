@@ -22,8 +22,14 @@ public class ProductController {
     }
 
     @PostMapping("/products")
-    public Product addProduct(@RequestBody Product product) {
+    public Product addProduct(@RequestBody DigitalProduct product) {
+        // Temporary fix: Product is abstract, so we accept a concrete subclass.
         return productService.addProduct(product);
+    }
+
+    @GetMapping("/products/summaries")
+    public List<String> getSummaries() {
+        return productService.getAllSummaries();
     }
 
     @DeleteMapping("/product{id}")
