@@ -1,6 +1,9 @@
 package uk.ac.westminster.products_api;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import uk.ac.westminster.products_api.exception.ProductNotFoundException;
+import uk.ac.westminster.products_api.repository.ProductRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,53 +11,30 @@ import java.util.Optional;
 
 @Service
 public class ProductService {
-    private List<Product> products = new ArrayList<>();
-    private Long nextId =1L;
-
-    public ProductService(){
-        products.add(new DigitalProduct(
-                nextId++,"Clean Code (E-book)",29.99,"/downloads/clean-code.pdf",4.2
-        ));
-
-        products.add(new PhysicalProduct(
-                nextId++,"Laptop",1999.99,2.5,"61cm x 41cm x 18cm"
-        ));
+    private Long nextId = 1L;
+    private final ProductRepository repository;
+    public ProductService(ProductRepository repository){
+        this.repository = repository;
     }
 
-    public List <Product>getAllProducts(){
-        return products;
+    public List<Product> getAllProducts(){
+        return repository.findAll();
     }
+
+    public Product getProductById(Long id){
+        return repository.findById(id)
+                .orElseThrow(()->new ProductNotFoundException(id));
+    }
+
     public Product addProduct(Product product){
-        product.setId(nextId++);
-        products.add(product);
-        return product;
-    }
-
-    public Optional<Product> getProductById(Long id){
-        return products.stream()
-                .filter(p->p.getId().equals(id))
-                .findFirst();
+        return repository.save(product);
     }
 
     public void deleteProduct(Long id){
-        products.removeIf(p ->
-                p.getId().equals(id));
+
+        getProductById(id);
+        repository.delete(id);
     }
 
-    public List<Product> findByName(String name){
-        return products.stream()
-                .filter (p->p.getName().contains(name))
-                .toList();
-    }
 
-    public List<String> getAllSummaries() {
-
-        List<String> summaries = new ArrayList<>();
-//        Product does not implement Discountable, so we cannot call applyDiscount() directly using a Product reference. We use instanceof to check whether the object implements Discountable before calling the method.
-        for (Product p : products) {
-            summaries.add(p.getSummary());
-        }
-        return summaries;
-    }
 }
-
