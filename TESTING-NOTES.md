@@ -1,0 +1,3 @@
+DigitalProductTest covers valid price updates and discount boundaries (0, 0.10, 0.20, -0.01, 0.21) catching missing IllegalArgumentException guards on negative prices and out-of-range discounts while ProductServiceTest and InMemoryProductRepositoryTest verify lookup, missing-ID exceptions, saving with generated IDs, and deletion across all 17 tests. Mocking ProductRepository in ProductServiceTest isolates service logic and verify(...) interactions from storage so a failure points to service behavior rather than repository state. Running with coverage moved InMemoryProductRepository past its initial mostly-red state while leaving controller/HTTP endpoints and remaining edge branches untested.
+
+Once TESTING

@@ -1,39 +1,39 @@
 package uk.ac.westminster.products_api;
 
 public class DigitalProduct extends Product
-    implements Discountable{
+        implements Discountable {
 
     private double discountedPrice;
 
     private String downloadURL;
     private double fileSizeMB;
 
-    public DigitalProduct(Long id,String name,double price,String downloadURL,double fileSizeMB) {
-        super(id,name,price);
-        this.downloadURL=downloadURL;
-        this.fileSizeMB=fileSizeMB;
-
+    public DigitalProduct(Long id, String name, double price, String downloadURL, double fileSizeMB) {
+        super(id, name, price);
+        this.downloadURL = downloadURL;
+        this.fileSizeMB = fileSizeMB;
         this.discountedPrice = price;
     }
 
-
-
-    public String getDownloadURL(){
+    public String getDownloadURL() {
         return downloadURL;
     }
 
-    public double getFileSizeMB(){
+    public double getFileSizeMB() {
         return fileSizeMB;
     }
 
     @Override
-    public String getSummary(){
+    public String getSummary() {
         return "Digital: " + getName()
                 + " | Download: " + downloadURL;
     }
 
     @Override
     public void applyDiscount(double rate) {
+        if (rate < 0 || rate > 0.20) {
+            throw new IllegalArgumentException("Discount rate must be between 0 and 0.20");
+        }
         this.discountedPrice = getPrice() * (1 - rate);
     }
 

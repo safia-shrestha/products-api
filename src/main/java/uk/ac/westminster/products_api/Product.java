@@ -5,37 +5,44 @@ public abstract class Product {
     private String name;
     private double price;
 
-    public Product(){}
+    public Product() {
+    }
+
+    public Product(Long id, String name, double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
+        this.id = id;
+        this.name = name;
+        this.price = price;
+    }
+
+    public Long getId() {
+        return id;
+    }
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public void setName(String name) {
         this.name = name;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public Product(Long id, String name, double price){
-        this.id=id;
-        this.name=name;
-        this.price=price;
-    }
-
-    public Long getId(){
-        return id;
-    }
-    public String getName(){
-        return name;
-    }
-    //No.25- Ans: There will be missmatch in the fields.
-    public double getPrice(){
+    public double getPrice() {
         return price;
     }
 
-    public abstract String getSummary();
+    public void setPrice(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Price cannot be negative");
+        }
+        this.price = price;
+    }
 
+    public abstract String getSummary();
 }
